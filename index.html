@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Almasri Production | أمين المصري للإنتاج السينمائي والتصوير</title>
+    
+    <!-- Google Fonts: Cairo & Tajawal for Arabic, Cinzel & Montserrat for English Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&family=Cinzel:wght@600;700&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cinema: {
+                            bg: '#0a0a0a',
+                            card: '#141414',
+                            surface: '#1c1c1c',
+                            gold: '#d4af37',
+                            goldLight: '#f3d060',
+                            muted: '#a3a3a3'
+                        }
+                    },
+                    fontFamily: {
+                        arabic: ['Cairo', 'sans-serif'],
+                        display: ['Cinzel', 'serif'],
+                        latin: ['Montserrat', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Cinema Styling & Subtle Film Grain */
+        body {
+            background-color: #0a0a0a;
+            color: #ffffff;
+            font-family: 'Cairo', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Subtle Film Grain Overlay */
+        .film-grain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 40;
+            opacity: 0.035;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        /* Glassmorphism Utilities */
+        .glass-nav {
+            background: rgba(10, 10, 10, 0.82);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+        }
+
+        .glass-card {
+            background: rgba(20, 20, 20, 0.75);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        /* Gold Glow & Text Gradient */
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #ffffff 10%, #f3d060 55%, #d4af37 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .gold-glow:hover {
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.25);
+        }
+
+        /* Hero Background Ken Burns Effect */
+        @keyframes kenBurns {
+            0% { transform: scale(1) translate(0, 0); }
+            50% { transform: scale(1.08) translate(-1%, -1%); }
+            100% { transform: scale(1) translate(0, 0); }
+        }
+
+        .animate-ken-burns {
+            animation: kenBurns 24s ease-in-out infinite;
+        }
+
+        /* Showreel Equalizer Bars */
+        @keyframes pulseBar {
+            0%, 100% { height: 6px; }
+            50% { height: 22px; }
+        }
+        .eq-bar {
+            animation: pulseBar 1.1s ease-in-out infinite;
+        }
+        .eq-bar:nth-child(2) { animation-delay: 0.2s; }
+        .eq-bar:nth-child(3) { animation-delay: 0.4s; }
+        .eq-bar:nth-child(4) { animation-delay: 0.1s; }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0a0a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #262626;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #d4af37;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-cinema-gold selection:text-black">
+
+    <!-- Subtle Film Grain Effect -->
+    <div class="film-grain"></div>
+
+    <!-- Navigation Bar -->
+    <header id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 py-4">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between">
+                
+                <!-- Brand Logo -->
+                <a href="#home" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cinema-gold to-amber-700 p-[1px] shadow-lg">
+                        <div class="w-full h-full bg-cinema-bg rounded-xl flex items-center justify-center">
+                            <!-- Aperture / Camera Lens SVG -->
+                            <svg class="w-5 h-5 text-cinema-gold group-hover:rotate-45 transition-transform duration-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="14.31" y1="8" x2="20.05" y2="17.94"></line>
+                                <line x1="9.69" y1="8" x2="21.17" y2="8"></line>
+                                <line x1="7.38" y1="12" x2="13.12" y2="2.06"></line>
+                                <line x1="9.69" y1="16" x2="3.95" y2="6.06"></line>
+                                <line x1="14.31" y1="16" x2="2.83" y2="16"></line>
+                                <line x1="16.62" y1="12" x2="10.88" y2="21.94"></line>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="flex flex-col text-right">
+                        <span class="font-display text-sm sm:text-base font-bold tracking-wider text-white uppercase" dir="ltr">ALMASRI PRODUCTION</span>
+                        <span class="text-[11px] text-cinema-gold font-medium tracking-wide">أمين المصري للإنتاج البصري</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Menu -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-neutral-300">
+                    <a href="#home" class="hover:text-cinema-gold transition-colors">الرئيسية</a>
+                    <a href="#portfolio" class="hover:text-cinema-gold transition-colors">الأعمال</a>
+                    <a href="#services" class="hover:text-cinema-gold transition-colors">الخدمات</a>
+                    <a href="#about" class="hover:text-cinema-gold transition-colors">عن المخرج</a>
+                    <a href="#contact" class="hover:text-cinema-gold transition-colors">تواصل معي</a>
+                </nav>
+
+                <!-- CTA & Mobile Toggle -->
+                <div class="flex items-center gap-3">
+                    <a href="#contact" class="hidden sm:inline-flex items-center gap-2 bg-cinema-gold hover:bg-cinema-goldLight text-black font-bold text-xs sm:text-sm px-5 py-2.5 rounded-full transition-all duration-300 gold-glow">
+                        <span>احجز جلستك</span>
+                        <svg class="w-4 h-4 rotate-180" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                        </svg>
+                    </a>
+
+                    <!-- Mobile Menu Button -->
+                    <button id="mobile-menu-btn" aria-label="القائمة" class="md:hidden p-2.5 rounded-xl bg-white/5 border border-white/10 text-white hover:text-cinema-gold transition">
+                        <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                        <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Dropdown Menu -->
+            <div id="mobile-menu" class="hidden md:hidden mt-4 glass-card rounded-2xl p-5 border border-white/10">
+                <div class="flex flex-col space-y-3 text-base font-medium">
+                    <a href="#home" class="mobile-link py-2 px-3 rounded-lg hover:bg-white/5 hover:text-cinema-gold transition">الرئيسية</a>
+                    <a href="#portfolio" class="mobile-link py-2 px-3 rounded-lg hover:bg-white/5 hover:text-cinema-gold transition">معرض الأعمال</a>
+                    <a href="#services" class="mobile-link py-2 px-3 rounded-lg hover:bg-white/5 hover:text-cinema-gold transition">الخدمات الإنتاجية</a>
+                    <a href="#about" class="mobile-link py-2 px-3 rounded-lg hover:bg-white/5 hover:text-cinema-gold transition">عن المخرج</a>
+                    <a href="#contact" class="mobile-link py-2 px-3 rounded-lg hover:bg-white/5 hover:text-cinema-gold transition">تواصل معي</a>
+                    <a href="#contact" class="mobile-link mt-2 text-center bg-cinema-gold text-black font-bold py-3 rounded-xl">احجز جلستك الآن</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 1. Hero Section -->
+    <section id="home" class="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
+        <!-- Background Image with Ken Burns Animation -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1585675100414-add2e465a136?auto=format&fit=crop&w=2000&q=85" 
+                 alt="Cinema Camera Production Rig" 
+                 onerror="this.src='https://placehold.co/1920x1080/0a0a0a/d4af37?text=ALMASRI+PRODUCTION'"
+                 class="w-full h-full object-cover object-center opacity-45 animate-ken-burns">
+            <!-- Atmospheric Cinema Gradients -->
+            <div class="absolute inset-0 bg-gradient-to-t from-cinema-bg via-cinema-bg/70 to-black/60"></div>
+            <div class="absolute inset-0 bg-gradient-to-r from-cinema-bg via-transparent to-cinema-bg/80"></div>
+            <!-- Subtle Warm Golden Ambient Glow -->
+            <div class="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-cinema-gold/10 rounded-full blur-[130px] pointer-events-none"></div>
+        </div>
+
+        <!-- Cinema Viewfinder Frame Accents -->
+        <div class="hidden lg:block absolute top-28 right-12 w-12 h-12 border-t-2 border-r-2 border-cinema-gold/40 pointer-events-none"></div>
+        <div class="hidden lg:block absolute top-28 left-12 w-12 h-12 border-t-2 border-l-2 border-cinema-gold/40 pointer-events-none"></div>
+        <div class="hidden lg:block absolute bottom-12 right-12 w-12 h-12 border-b-2 border-r-2 border-cinema-gold/40 pointer-events-none"></div>
+        <div class="hidden lg:block absolute bottom-12 left-12 w-12 h-12 border-b-2 border-l-2 border-cinema-gold/40 pointer-events-none"></div>
+
+        <!-- Hero Content -->
+        <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 text-center">
+            <!-- Cinema Badge -->
+            <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 backdrop-blur-md mb-6">
+                <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
+                <span class="text-xs sm:text-sm font-medium text-neutral-300 tracking-wide">REC • 4K RAW CINEMA & PHOTOGRAPHY</span>
+            </div>
+
+            <!-- Main Headline -->
+            <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold leading-tight tracking-tight mb-6">
+                نحول اللحظات إلى
+                <span class="block mt-2 gold-gradient-text">مشاهد سينمائية خالدة</span>
+            </h1>
+
+            <!-- Subheadline -->
+            <p class="max-w-2xl mx-auto text-base sm:text-lg md:text-xl text-neutral-300 font-light leading-relaxed mb-10">
+                في <strong class="text-white font-semibold">Almasri Production</strong> بقيادة المخرج والمصور <span class="text-cinema-gold font-medium">أمين المصري</span>، نصنع هوية بصرية استثنائية تجمع بين الإخراج الإعلاني، التلوين السينمائي الاحترافي، والتصوير الفوتوغرافي الدقيق.
+            </p>
+
+            <!-- Hero CTAs -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#portfolio" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-cinema-gold hover:bg-cinema-goldLight text-black font-bold text-base px-8 py-4 rounded-2xl transition-all duration-300 gold-glow">
+                    <span>استكشف الأعمال</span>
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path>
+                    </svg>
+                </a>
+
+                <button onclick="openShowreelModal()" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-white/5 hover:bg-white/10 text-white border border-white/15 hover:border-cinema-gold/50 font-semibold text-base px-8 py-4 rounded-2xl backdrop-blur-md transition-all duration-300 group">
+                    <span class="w-8 h-8 rounded-full bg-cinema-gold/20 text-cinema-gold flex items-center justify-center group-hover:bg-cinema-gold group-hover:text-black transition-colors">
+                        <svg class="w-4 h-4 fill-current translate-x-[1px]" viewBox="0 0 24 24">
+                            <path d="M8 5v14l11-7z"></path>
+                        </svg>
+                    </span>
+                    <span>شاهد الـ Showreel</span>
+                </button>
+            </div>
+
+            <!-- Scroll Indicator -->
+            <div class="mt-16 flex flex-col items-center gap-2 text-neutral-500 text-xs">
+                <span>اسحب للأسفل لاكتشاف عالمنا</span>
+                <div class="w-5 h-8 rounded-full border border-neutral-600 flex justify-center p-1">
+                    <div class="w-1 h-2 bg-cinema-gold rounded-full animate-bounce"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. Portfolio Gallery Section -->
+    <section id="portfolio" class="py-24 relative bg-cinema-bg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Section Header -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+                <div>
+                    <span class="text-cinema-gold font-latin text-xs font-bold tracking-[0.25em] uppercase block mb-2">SELECTED WORKS</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-white">معرض <span class="text-cinema-gold">الأعمال المختارة</span></h2>
+                </div>
+                <p class="text-neutral-400 max-w-md text-sm sm:text-base">
+                    مجموعة من المشاريع الإعلانية، الوثائقية، وجلسات التصوير التي تم تنفيذها بأعلى معايير الإخراج وتصحيح الألوان.
+                </p>
+            </div>
+
+            <!-- Filter Tabs -->
+            <div id="filter-buttons" class="flex flex-wrap items-center gap-2 sm:gap-3 mb-10">
+                <button data-filter="all" class="filter-btn active px-5 py-2.5 rounded-full text-sm font-bold bg-cinema-gold text-black transition-all duration-300">
+                    الكل
+                </button>
+                <button data-filter="commercial" class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium bg-cinema-card text-neutral-300 border border-white/10 hover:border-cinema-gold/50 hover:text-white transition-all duration-300">
+                    إعلانات وتجاري
+                </button>
+                <button data-filter="weddings" class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium bg-cinema-card text-neutral-300 border border-white/10 hover:border-cinema-gold/50 hover:text-white transition-all duration-300">
+                    أعراس ومناسبات
+                </button>
+                <button data-filter="portraits" class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium bg-cinema-card text-neutral-300 border border-white/10 hover:border-cinema-gold/50 hover:text-white transition-all duration-300">
+                    بورتريه وتخرج
+                </button>
+                <button data-filter="architecture" class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium bg-cinema-card text-neutral-300 border border-white/10 hover:border-cinema-gold/50 hover:text-white transition-all duration-300">
+                    تصوير معماري وسياحي
+                </button>
+            </div>
+
+            <!-- Portfolio Grid (Populated via JS for clean interactivity) -->
+            <div id="portfolio-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+                <!-- Cards injected dynamically -->
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 3. Services Section -->
+    <section id="services" class="py-24 bg-[#0d0d0d] border-y border-white/5 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-cinema-gold font-latin text-xs font-bold tracking-[0.25em] uppercase block mb-2">WHAT WE DO</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-4">الخدمات <span class="text-cinema-gold">الإنتاجية</span></h2>
+                <p class="text-neutral-400 text-sm sm:text-base">
+                    نقدم حلولاً بصرية متكاملة تبدأ من صياغة الفكرة والسيناريو وحتى التسليم النهائي بأعلى جودة سينمائية.
+                </p>
+            </div>
+
+            <!-- 3 Service Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Service 1 -->
+                <div class="group bg-cinema-card rounded-3xl p-8 border border-white/10 hover:border-cinema-gold/50 transition-all duration-300 hover:-translate-y-1.5 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-cinema-gold/5 rounded-bl-full pointer-events-none group-hover:bg-cinema-gold/10 transition-colors"></div>
+                    
+                    <div class="w-14 h-14 rounded-2xl bg-cinema-gold/10 border border-cinema-gold/30 flex items-center justify-center text-cinema-gold mb-6 group-hover:scale-110 transition-transform">
+                        <!-- Cinema Camera SVG -->
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                        </svg>
+                    </div>
+
+                    <h3 class="text-xl font-bold text-white mb-3 group-hover:text-cinema-gold transition-colors">الإنتاج السينمائي والإعلانات</h3>
+                    <p class="text-neutral-400 text-sm leading-relaxed mb-6">
+                        تصوير إعلانات تجارية احترافية للشركات والمطاعم والعلامات التجارية، بالإضافة إلى البروموهات والأفلام الوثائقية القصيرة بإخراج بصري متكامل.
+                    </p>
+
+                    <ul class="space-y-2 text-xs text-neutral-300 border-t border-white/10 pt-4">
+                        <li class="flex items-center gap-2">
+                            <span class="w-1.5 h-1.5 rounded-full bg-cinema-gold"></span>
+                            <span>كتابة السيناريو وتخطيط اللقطات (Storyboard)</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <span class="w-1.5 h-1.5 rounded-full bg-cinema-gold"></span>
+                            <span>تصوير سينمائي بدقة 4K و إضاءة احترافية</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="group bg-cinema-card rounded-3xl p-8 border border-white/10 hover:border-cinema-gold/50 transition-all duration-300 hover:-translate-y-1.5 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-cinema-gold/5 rounded-bl-full pointer-events-none group-hover:bg-cinema-gold/10 transition-colors"></div>
+                    
+                    <div class="w-14 h-14 rounded-2xl bg-cinema-gold/10 border border-cinema-gold/30 flex items-center justify-center text-cinema-gold mb-6 group-hover:scale-110 transition-transform">
+                        <!-- Color Grading / Sliders SVG -->
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path>
+                        </svg>
+                    </div>
+
+                    <h3 class="text-xl font-bold text-white mb-3 group-hover:text-cinema-gold transition-colors">المونتاج والتلوين السينمائي</h3>
+                    <p class="text-neutral-400 text-sm leading-relaxed mb-6">
+                        تحرير ديناميكي يحبس الأنفاس، هندسة وتصميم صوتي غامر (Sound Design)، وتصحيح ألوان سينمائي (Color Grading) يمنح كل مشهد هويته الخاصة.
+                    </p>
+
+                    <ul class="space-y-2 text-xs text-neutral-300 border-t border-white/10 pt-4">
+                        <li class="flex items-center gap-2">
+                            <span class="w-1.5 h-1.5 rounded-full bg-cinema-gold"></span>
+                            <span>معالجة ملفات LOG وتلوين سينمائي مخصص</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <span class="w-1.5 h-1.5 rounded-full bg-cinema-gold"></span>
+                            <span>مؤثرات بصرية وصوتية متوافقة مع جميع المنصات</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="group bg-cinema-card rounded-3xl p-8 border border-white/10 hover:border-cinema-gold/50 transition-all duration-300 hover:-translate-y-1.5 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-cinema-gold/5 rounded-bl-full pointer-events-none group-hover:bg-cinema-gold/10 transition-colors"></div>
+                    
+                    <div class="w-14 h-14 rounded-2xl bg-cinema-gold/10 border border-cinema-gold/30 flex items-center justify-center text-cinema-gold mb-6 group-hover:scale-110 transition-transform">
+                        <!-- Photography Lens SVG -->
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        </svg>
+                    </div>
+
+                    <h3 class="text-xl font-bold text-white mb-3 group-hover:text-cinema-gold transition-colors">التصوير الفوتوغرافي الاحترافي</h3>
+                    <p class="text-neutral-400 text-sm leading-relaxed mb-6">
+                        توثيق اللحظات بأسلوب فني راقٍ يشمل جلسات البورتريه، حفلات التخرج، الأعراس، وتصوير المنتجات والعقارات والمشاريع السياحية.
+                    </p>
+
+                    <ul class="space-y-2 text-xs text-neutral-300 border-t border-white/10 pt-4">
+                        <li class="flex items-center gap-2">
+                            <span class="w-1.5 h-1.5 rounded-full bg-cinema-gold"></span>
+                            <span>معالجة دقيقة للبشرة والإضاءة (Retouching)</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <span class="w-1.5 h-1.5 rounded-full bg-cinema-gold"></span>
+                            <span>تسليم سريع عبر معرض سحابي خاص بالعميل</span>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. About & Workflow Section -->
+    <section id="about" class="py-24 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Filmmaker Image Column -->
+                <div class="lg:col-span-5 relative">
+                    <div class="relative rounded-3xl overflow-hidden border border-white/15 shadow-2xl group">
+                        <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=900&q=85" 
+                             alt="Ameen Almasri - Filmmaker & Photographer" 
+                             onerror="this.src='https://placehold.co/600x750/141414/d4af37?text=Ameen+Almasri'"
+                             class="w-full h-[460px] sm:h-[520px] object-cover object-center group-hover:scale-105 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
+                        
+                        <!-- Floating Director Badge -->
+                        <div class="absolute bottom-5 right-5 left-5 glass-card p-4 rounded-2xl border border-cinema-gold/30 flex items-center justify-between">
+                            <div>
+                                <p class="text-white font-bold text-base">أمين المصري</p>
+                                <p class="text-cinema-gold text-xs">مخرج بصري ومصور سينمائي</p>
+                            </div>
+                            <span class="font-display text-xs text-neutral-400 tracking-widest uppercase" dir="ltr">DIRECTOR</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Vision & Stats Column -->
+                <div class="lg:col-span-7 space-y-6">
+                    <span class="text-cinema-gold font-latin text-xs font-bold tracking-[0.25em] uppercase block">OUR VISION & CRAFT</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-white leading-snug">
+                        لا نصنع مجرد فيديو عابر، بل نبني <span class="text-cinema-gold">تجربة بصرية تبقى في الذاكرة</span>
+                    </h2>
+                    
+                    <p class="text-neutral-300 text-base leading-relaxed">
+                        في <strong class="text-white">Almasri Production</strong>، نؤمن بأن كل مشروع يحمل قصة تستحق أن تُروى بأسلوب فريد بعيداً عن القوالب الجاهزة والمكررة. نركز على أدق التفاصيل بدءاً من توزيع الإضاءة وزوايا التصوير، مروراً بالإيقاع الصوتي، وصولاً إلى تدرجات الألوان السينمائية التي تعكس روح العلامة التجارية أو المناسبة.
+                    </p>
+
+                    <p class="text-neutral-400 text-sm sm:text-base leading-relaxed">
+                        سواء كنت تبحث عن إعلان يرفع مبيعات مشروعك، أو توثيق سينمائي لأجمل لحظات حياتك، نعمل معك خطوة بخطوة لنضمن خروج العمل بأعلى مستوى من الاحترافية والإبداع.
+                    </p>
+
+                    <!-- Key Stats Grid -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/10">
+                        <div class="bg-cinema-card p-4 sm:p-5 rounded-2xl border border-white/5">
+                            <p class="font-latin text-2xl sm:text-3xl font-extrabold text-cinema-gold" dir="ltr">+1.3M</p>
+                            <p class="text-xs sm:text-sm text-neutral-400 mt-1">مشاهدة على المنصات</p>
+                        </div>
+                        <div class="bg-cinema-card p-4 sm:p-5 rounded-2xl border border-white/5">
+                            <p class="font-latin text-2xl sm:text-3xl font-extrabold text-white" dir="ltr">+50</p>
+                            <p class="text-xs sm:text-sm text-neutral-400 mt-1">مشروع إنتاجي متكامل</p>
+                        </div>
+                        <div class="bg-cinema-card p-4 sm:p-5 rounded-2xl border border-white/5">
+                            <p class="font-latin text-2xl sm:text-3xl font-extrabold text-cinema-gold" dir="ltr">4K RAW</p>
+                            <p class="text-xs sm:text-sm text-neutral-400 mt-1">جودة سينمائية فائقة</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Booking & Contact Section -->
+    <section id="contact" class="py-24 bg-[#0d0d0d] border-t border-white/5 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                
+                <!-- Contact Info & Direct WhatsApp -->
+                <div class="lg:col-span-5 flex flex-col justify-between space-y-8">
+                    <div>
+                        <span class="text-cinema-gold font-latin text-xs font-bold tracking-[0.25em] uppercase block mb-2">LET'S CREATE TOGETHER</span>
+                        <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-4">جاهز نبدأ <span class="text-cinema-gold">مشروعك القادم؟</span></h2>
+                        <p class="text-neutral-400 text-sm sm:text-base leading-relaxed">
+                            املأ نموذج الحجز السريع بتفاصيل فكرتك، أو تواصل معي مباشرة عبر الواتساب لمناقشة الباقات والمواعيد المتاحة.
+                        </p>
+                    </div>
+
+                    <!-- Direct WhatsApp Quick Card -->
+                    <div class="bg-gradient-to-br from-cinema-card to-[#1a1a1a] p-6 rounded-3xl border border-cinema-gold/30 space-y-4">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shrink-0">
+                                <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
+                                    <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-bold text-base">تواصل مباشر عبر واتساب</h4>
+                                <p class="text-xs text-neutral-400">رد سريع للاستفسارات وحجز المواعيد</p>
+                            </div>
+                        </div>
+                        <a href="https://wa.me/970590000000?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%A3%D9%85%D9%8A%D9%86%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%AD%D8%AC%D8%B2%20%D8%AC%D9%84%D8%B3%D8%A9%20%D8%AA%D8%B5%D9%88%D9%8A%D8%B1" 
+                           target="_blank" 
+                           rel="noopener noreferrer"
+                           class="w-full inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm py-3.5 px-6 rounded-xl transition-colors">
+                            <span>مراسلة واتساب الآن</span>
+                        </a>
+                    </div>
+
+                    <!-- Social Media Links -->
+                    <div class="space-y-3">
+                        <p class="text-xs text-neutral-500 font-semibold uppercase tracking-wider">تابع أحدث الكواليس والأعمال</p>
+                        <div class="flex items-center gap-3">
+                            <!-- Instagram -->
+                            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="flex-1 flex items-center justify-center gap-2 bg-cinema-card hover:bg-white/10 border border-white/10 hover:border-cinema-gold/40 py-3 px-4 rounded-xl text-sm font-medium transition">
+                                <svg class="w-5 h-5 text-cinema-gold" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                    <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+                                    <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"></path>
+                                    <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+                                </svg>
+                                <span class="font-latin">Instagram</span>
+                            </a>
+                            <!-- TikTok -->
+                            <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" class="flex-1 flex items-center justify-center gap-2 bg-cinema-card hover:bg-white/10 border border-white/10 hover:border-cinema-gold/40 py-3 px-4 rounded-xl text-sm font-medium transition">
+                                <svg class="w-5 h-5 text-cinema-gold fill-current" viewBox="0 0 24 24">
+                                    <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+                                </svg>
+                                <span class="font-latin">TikTok</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Booking Form -->
+                <div class="lg:col-span-7">
+                    <div class="bg-cinema-card p-6 sm:p-10 rounded-3xl border border-white/10 shadow-2xl relative">
+                        <h3 class="text-xl sm:text-2xl font-bold text-white mb-6">نموذج حجز موعد أو طلب عرض سعر</h3>
+                        
+                        <form id="booking-form" class="space-y-5">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="client-name" class="block text-xs font-semibold text-neutral-300 mb-2">الاسم الكامل / اسم الجهة *</label>
+                                    <input type="text" id="client-name" required placeholder="مثال: أحمد محمود" 
+                                           class="w-full bg-cinema-bg border border-white/10 focus:border-cinema-gold rounded-xl px-4 py-3 text-sm text-white placeholder-neutral-600 focus:outline-none transition">
+                                </div>
+                                <div>
+                                    <label for="client-phone" class="block text-xs font-semibold text-neutral-300 mb-2">رقم الواتساب *</label>
+                                    <input type="tel" id="client-phone" required placeholder="059XXXXXXX" dir="ltr"
+                                           class="w-full bg-cinema-bg border border-white/10 focus:border-cinema-gold rounded-xl px-4 py-3 text-sm text-white text-right placeholder-neutral-600 focus:outline-none transition">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="project-type" class="block text-xs font-semibold text-neutral-300 mb-2">نوع المشروع *</label>
+                                    <select id="project-type" required
+                                            class="w-full bg-cinema-bg border border-white/10 focus:border-cinema-gold rounded-xl px-4 py-3 text-sm text-white focus:outline-none transition">
+                                        <option value="إعلان تجاري / برومو">إعلان تجاري / برومو</option>
+                                        <option value="تصوير زفاف / مناسبة">تصوير زفاف / مناسبة</option>
+                                        <option value="جلسة بورتريه / تخرج">جلسة بورتريه / تخرج</option>
+                                        <option value="تصوير معماري / سياحي">تصوير معماري / سياحي</option>
+                                        <option value="مونتاج وتلوين سينمائي">مونتاج وتلوين سينمائي</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="project-date" class="block text-xs font-semibold text-neutral-300 mb-2">التاريخ المتوقع للتصوير</label>
+                                    <input type="date" id="project-date" 
+                                           class="w-full bg-cinema-bg border border-white/10 focus:border-cinema-gold rounded-xl px-4 py-3 text-sm text-neutral-300 focus:outline-none transition">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="project-notes" class="block text-xs font-semibold text-neutral-300 mb-2">تفاصيل إضافية عن الفكرة أو الموقع</label>
+                                <textarea id="project-notes" rows="4" placeholder="حدثنا باختصار عن رؤيتك للمشروع، مدة الفيديو المطلوبة، أو موقع التصوير..."
+                                          class="w-full bg-cinema-bg border border-white/10 focus:border-cinema-gold rounded-xl px-4 py-3 text-sm text-white placeholder-neutral-600 focus:outline-none transition"></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full bg-cinema-gold hover:bg-cinema-goldLight text-black font-bold text-base py-4 rounded-xl transition-all duration-300 gold-glow flex items-center justify-center gap-2">
+                                <span>إرسال طلب الحجز</span>
+                                <svg class="w-5 h-5 rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                                </svg>
+                            </button>
+                        </form>
+
+                        <!-- Confirmation Toast / Message Box (Hidden by default) -->
+                        <div id="form-confirmation" class="hidden mt-6 p-5 rounded-2xl bg-emerald-950/70 border border-emerald-500/40 text-emerald-200">
+                            <div class="flex items-start gap-3">
+                                <svg class="w-6 h-6 text-emerald-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                                <div>
+                                    <h4 class="font-bold text-white text-base">تم استلام طلبك بنجاح!</h4>
+                                    <p id="confirmation-text" class="text-sm text-emerald-200/90 mt-1"></p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 bg-cinema-bg border-t border-white/10 text-center">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="font-display text-sm font-bold tracking-wider text-white uppercase" dir="ltr">
+                ALMASRI <span class="text-cinema-gold">PRODUCTION</span>
+            </div>
+            <p class="text-xs text-neutral-500">
+                © 2026 جميع الحقوق محفوظة لـ أمين المصري للإنتاج السينمائي والتصوير.
+            </p>
+        </div>
+    </footer>
+
+    <!-- ========================================== -->
+    <!-- MODAL 1: Simulated Showreel Cinema Player  -->
+    <!-- ========================================== -->
+    <div id="showreel-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/90 backdrop-blur-lg">
+        <div class="relative w-full max-w-4xl bg-cinema-card rounded-3xl border border-white/15 overflow-hidden shadow-2xl">
+            
+            <!-- Modal Header -->
+            <div class="flex items-center justify-between px-6 py-4 border-b border-white/10">
+                <div class="flex items-center gap-3">
+                    <span class="w-2.5 h-2.5 rounded-full bg-cinema-gold animate-ping"></span>
+                    <h3 class="font-bold text-sm sm:text-base text-white">ALMASRI PRODUCTION — Showreel 2026</h3>
+                </div>
+                <button onclick="closeShowreelModal()" class="p-2 rounded-xl bg-white/5 hover:bg-white/15 text-neutral-400 hover:text-white transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Simulated Widescreen 2.39:1 Cinema Viewport -->
+            <div class="relative aspect-video bg-black overflow-hidden">
+                <!-- Letterbox Top & Bottom Bars -->
+                <div class="absolute top-0 inset-x-0 h-6 sm:h-8 bg-black z-20 flex items-center justify-between px-4 text-[10px] font-latin text-neutral-400" dir="ltr">
+                    <span>2.39:1 ANAMORPHIC</span>
+                    <span id="reel-timecode">00:00:14:08</span>
+                </div>
+                <div class="absolute bottom-0 inset-x-0 h-6 sm:h-8 bg-black z-20 flex items-center justify-between px-4 text-[10px] font-latin text-cinema-gold" dir="ltr">
+                    <span>C-LOG 3 • 24 FPS</span>
+                    <span>STEREO MASTER</span>
+                </div>
+
+                <!-- Dynamic Reel Scene Image -->
+                <img id="reel-slide-img" 
+                     src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=1400&q=85" 
+                     alt="Showreel Scene" 
+                     class="w-full h-full object-cover opacity-80 transition-all duration-1000 scale-105">
+                
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/50 z-10"></div>
+
+                <!-- Scene Caption Overlay -->
+                <div class="absolute inset-0 z-10 flex flex-col items-center justify-center text-center px-6">
+                    <span id="reel-scene-tag" class="px-3 py-1 rounded-full bg-cinema-gold/20 border border-cinema-gold/40 text-cinema-gold text-xs font-bold mb-3">
+                        COMMERCIAL DIRECTION
+                    </span>
+                    <h4 id="reel-scene-title" class="text-2xl sm:text-4xl font-extrabold text-white drop-shadow-lg">
+                        رؤية سينمائية تتجاوز حدود الصورة
+                    </h4>
+                </div>
+            </div>
+
+            <!-- Simulated Player Controls -->
+            <div class="px-6 py-4 bg-cinema-bg flex items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <div class="flex items-end gap-1 h-6">
+                        <span class="eq-bar w-1 bg-cinema-gold rounded-full"></span>
+                        <span class="eq-bar w-1 bg-cinema-gold rounded-full"></span>
+                        <span class="eq-bar w-1 bg-cinema-gold rounded-full"></span>
+                        <span class="eq-bar w-1 bg-cinema-gold rounded-full"></span>
+                    </div>
+                    <span class="text-xs text-neutral-400">معاينة تفاعلية لأبرز اللقطات السينمائية</span>
+                </div>
+                <a href="#contact" onclick="closeShowreelModal()" class="text-xs sm:text-sm font-bold text-cinema-gold hover:underline">
+                    اطلب عملاً مشابهاً ←
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- MODAL 2: Portfolio Project Lightbox        -->
+    <!-- ========================================== -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/90 backdrop-blur-lg">
+        <div class="relative w-full max-w-3xl bg-cinema-card rounded-3xl border border-white/15 overflow-hidden shadow-2xl">
+            
+            <!-- Close Button -->
+            <button onclick="closeProjectModal()" class="absolute top-4 left-4 z-20 p-2.5 rounded-full bg-black/60 hover:bg-cinema-gold text-white hover:text-black transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+
+            <!-- Preview Image -->
+            <div class="relative h-64 sm:h-96 bg-black">
+                <img id="modal-img" src="" alt="Project Preview" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-cinema-card via-transparent to-transparent"></div>
+                <span id="modal-category" class="absolute bottom-4 right-6 px-3.5 py-1 rounded-full bg-cinema-gold text-black text-xs font-bold"></span>
+            </div>
+
+            <!-- Project Details -->
+            <div class="p-6 sm:p-8 space-y-4">
+                <h3 id="modal-title" class="text-2xl font-extrabold text-white"></h3>
+                <p id="modal-desc" class="text-neutral-300 text-sm sm:text-base leading-relaxed"></p>
+                
+                <!-- Technical Camera & Grading Specs -->
+                <div class="p-4 rounded-2xl bg-cinema-bg border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="flex items-center gap-2.5 text-cinema-gold text-xs font-latin font-semibold" dir="ltr">
+                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                        </svg>
+                        <span id="modal-specs"></span>
+                    </div>
+                    <a href="#contact" onclick="closeProjectModal()" class="text-xs font-bold bg-white/10 hover:bg-cinema-gold hover:text-black text-white px-4 py-2 rounded-xl transition text-center">
+                        احجز مشروعاً مشابهاً
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // 1. Portfolio Data Array
+        const projects = [
+            {
+                id: 1,
+                title: "إعلان مطعم الحوش - بتير",
+                category: "commercial",
+                categoryLabel: "إعلانات وتجاري",
+                image: "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=900&q=85",
+                specs: "Shot on Cinema Full-Frame • 120fps Macro • C-Log 3 Graded",
+                description: "إنتاج إعلان ترويجي سينمائي يبرز تفاصيل الضيافة والأجواء التراثية الساحرة في بتير، مع توظيف الإضاءة الدافئة والمؤثرات الصوتية الطبيعية."
+            },
+            {
+                id: 2,
+                title: "برومو زفاف سينمائي — ليلة العمر",
+                category: "weddings",
+                categoryLabel: "أعراس ومناسبات",
+                image: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=85",
+                specs: "4K 10-Bit 4:2:2 • Gimbal & Anamorphic Flare • Film LUT",
+                description: "توثيق سينمائي رومانسي يركز على المشاعر العفوية واللقطات الفنية بأسلوب الأفلام القصيرة مع تلوين دافئ يحافظ على نقاء التفاصيل."
+            },
+            {
+                id: 3,
+                title: "جلسات تخرج جامعية — دفعة التميز",
+                category: "portraits",
+                categoryLabel: "بورتريه وتخرج",
+                image: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=900&q=85",
+                specs: "85mm f/1.4 Prime Lens • Natural Golden Hour • Pro Retouch",
+                description: "جلسة تصوير خارجية خلال الساعة الذهبية لإبراز فرحة التخرج بزاوية سينمائية وإضاءة طبيعية ناعمة تعكس الفخر والإنجاز."
+            },
+            {
+                id: 4,
+                title: "تصوير معماري حديث — فيلا الأفق",
+                category: "architecture",
+                categoryLabel: "تصوير معماري وسياحي",
+                image: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=900&q=85",
+                specs: "16mm Wide Angle • HDR Bracketing • Architectural Lines",
+                description: "إبراز جماليات التصميم الداخلي والخارجي وتناغم الإضاءة المعمارية مع الطبيعة المحيطة بدقة عالية مخصصة للتسويق العقاري والسياحي."
+            },
+            {
+                id: 5,
+                title: "فيلم وثائقي قصير — حكاية أرض",
+                category: "commercial",
+                categoryLabel: "إعلانات وتجاري",
+                image: "https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=900&q=85",
+                specs: "RAW Cinema • Custom Sound Design • Moody Film Grade",
+                description: "سرد بصري وثائقي يجمع بين المقابلات الحية واللقطات السينمائية الميدانية لإيصال رسالة إنسانية مؤثرة بجودة عرض مهرجانات."
+            },
+            {
+                id: 6,
+                title: "بورتريه إبداعي — ظلال ونور",
+                category: "portraits",
+                categoryLabel: "بورتريه وتخرج",
+                image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=900&q=85",
+                specs: "Studio Key Light • 50mm f/1.2 • High Contrast Editorial",
+                description: "جلسة تصوير بورتريه تعتمد على التباين الدرامي بين الضوء والظل لإبراز ملامح الشخصية بأسلوب المجلات الفنية العالمية."
+            }
+        ];
+
+        // 2. Render Portfolio Cards
+        const portfolioGrid = document.getElementById('portfolio-grid');
+
+        function renderPortfolio(filter = 'all') {
+            portfolioGrid.innerHTML = '';
+            const filtered = filter === 'all' ? projects : projects.filter(p => p.category === filter);
+
+            filtered.forEach(project => {
+                const card = document.createElement('div');
+                card.className = 'group relative bg-cinema-card rounded-3xl overflow-hidden border border-white/10 hover:border-cinema-gold/60 transition-all duration-500 cursor-pointer shadow-xl';
+                card.onclick = () => openProjectModal(project);
+
+                card.innerHTML = `
+                    <div class="relative h-72 overflow-hidden bg-black">
+                        <img src="${project.image}" 
+                             alt="${project.title}" 
+                             onerror="this.src='https://placehold.co/800x600/141414/d4af37?text=Almasri+Production'"
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out">
+                        <div class="absolute inset-0 bg-gradient-to-t from-cinema-card via-black/30 to-transparent opacity-90"></div>
+                        
+                        <!-- Category Tag -->
+                        <span class="absolute top-4 right-4 px-3.5 py-1 rounded-full bg-black/70 backdrop-blur-md border border-white/15 text-cinema-gold text-xs font-bold">
+                            ${project.categoryLabel}
+                        </span>
+
+                        <!-- Hover Expand Icon -->
+                        <div class="absolute top-4 left-4 w-9 h-9 rounded-full bg-cinema-gold text-black flex items-center justify-center opacity-0 group-hover:opacity-100 -translate-y-2 group-hover:translate-y-0 transition-all duration-300">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"></path>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="p-6 relative -mt-8 z-10">
+                        <h3 class="text-lg sm:text-xl font-bold text-white group-hover:text-cinema-gold transition-colors mb-2">
+                            ${project.title}
+                        </h3>
+                        <p class="text-xs font-latin text-neutral-400 truncate" dir="ltr">${project.specs}</p>
+                    </div>
+                `;
+                portfolioGrid.appendChild(card);
+            });
+        }
+
+        // Initial render
+        renderPortfolio('all');
+
+        // 3. Category Filter Logic
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Reset all buttons
+                filterButtons.forEach(b => {
+                    b.classList.remove('bg-cinema-gold', 'text-black', 'font-bold');
+                    b.classList.add('bg-cinema-card', 'text-neutral-300', 'font-medium', 'border', 'border-white/10');
+                });
+                // Activate clicked button
+                btn.classList.remove('bg-cinema-card', 'text-neutral-300', 'font-medium', 'border', 'border-white/10');
+                btn.classList.add('bg-cinema-gold', 'text-black', 'font-bold');
+
+                renderPortfolio(btn.dataset.filter);
+            });
+        });
+
+        // 4. Navbar Scroll Glass Effect & Mobile Menu Toggle
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 40) {
+                navbar.classList.add('glass-nav', 'py-3');
+                navbar.classList.remove('py-4');
+            } else {
+                navbar.classList.remove('glass-nav', 'py-3');
+                navbar.classList.add('py-4');
+            }
+        });
+
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const iconOpen = document.getElementById('menu-icon-open');
+        const iconClose = document.getElementById('menu-icon-close');
+
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            iconOpen.classList.toggle('hidden');
+            iconClose.classList.toggle('hidden');
+        });
+
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                iconOpen.classList.remove('hidden');
+                iconClose.classList.add('hidden');
+            });
+        });
+
+        // 5. Project Lightbox Modal Controls
+        const projectModal = document.getElementById('project-modal');
+        function openProjectModal(project) {
+            document.getElementById('modal-img').src = project.image;
+            document.getElementById('modal-category').textContent = project.categoryLabel;
+            document.getElementById('modal-title').textContent = project.title;
+            document.getElementById('modal-desc').textContent = project.description;
+            document.getElementById('modal-specs').textContent = project.specs;
+
+            projectModal.classList.remove('hidden');
+            projectModal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeProjectModal() {
+            projectModal.classList.add('hidden');
+            projectModal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        // 6. Simulated Showreel Modal & Dynamic Scene Switcher
+        const showreelModal = document.getElementById('showreel-modal');
+        const reelScenes = [
+            {
+                img: "https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=1400&q=85",
+                tag: "COMMERCIAL DIRECTION",
+                title: "رؤية سينمائية تتجاوز حدود الصورة",
+                tc: "00:00:08:12"
+            },
+            {
+                img: "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=1400&q=85",
+                tag: "CULINARY & HOSPITALITY",
+                title: "تفاصيل تروي قصة كل علامة تجارية",
+                tc: "00:00:21:04"
+            },
+            {
+                img: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1400&q=85",
+                tag: "CINEMATIC WEDDINGS",
+                title: "لحظات إنسانية خالدة بألوان السينما",
+                tc: "00:00:39:19"
+            }
+        ];
+        let reelInterval = null;
+        let currentSceneIdx = 0;
+
+        function openShowreelModal() {
+            showreelModal.classList.remove('hidden');
+            showreelModal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+
+            currentSceneIdx = 0;
+            updateReelSlide();
+            reelInterval = setInterval(() => {
+                currentSceneIdx = (currentSceneIdx + 1) % reelScenes.length;
+                updateReelSlide();
+            }, 3200);
+        }
+
+        function updateReelSlide() {
+            const scene = reelScenes[currentSceneIdx];
+            document.getElementById('reel-slide-img').src = scene.img;
+            document.getElementById('reel-scene-tag').textContent = scene.tag;
+            document.getElementById('reel-scene-title').textContent = scene.title;
+            document.getElementById('reel-timecode').textContent = scene.tc;
+        }
+
+        function closeShowreelModal() {
+            showreelModal.classList.add('hidden');
+            showreelModal.classList.remove('flex');
+            document.body.style.overflow = '';
+            if (reelInterval) clearInterval(reelInterval);
+        }
+
+        // Close modals on Escape key or backdrop click
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeProjectModal();
+                closeShowreelModal();
+            }
+        });
+        projectModal.addEventListener('click', (e) => {
+            if (e.target === projectModal) closeProjectModal();
+        });
+        showreelModal.addEventListener('click', (e) => {
+            if (e.target === showreelModal) closeShowreelModal();
+        });
+
+        // 7. Interactive Booking Form Submission
+        const bookingForm = document.getElementById('booking-form');
+        const confirmationBox = document.getElementById('form-confirmation');
+        const confirmationText = document.getElementById('confirmation-text');
+
+        bookingForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('client-name').value.trim();
+            const type = document.getElementById('project-type').value;
+            const date = document.getElementById('project-date').value;
+
+            const dateMsg = date ? `بتاريخ (${date})` : 'في أقرب وقت متاح';
+            confirmationText.textContent = `شكراً لك يا ${name}، تم تسجيل طلبك بخصوص (${type}) ${dateMsg}. سيتواصل معك أمين المصري عبر الواتساب خلال ساعات لتأكيد التفاصيل.`;
+
+            confirmationBox.classList.remove('hidden');
+            bookingForm.reset();
+        });
+    </script>
+</body>
+</html>
